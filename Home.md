@@ -12,7 +12,7 @@ Les capteurs utilisés sont:
 * capteur intérieur tempérarture/humidité/pression: [module BME280](https://www.lextronic.fr/module-capteur-meteo-bme280-51687.html)
 
 L'électronique est constituée de plusieurs modules connectés par un bus CAN (déjà utilisé pour mon [pilote automatique](https://github.com/mbouyer/canbus_autopilot), il y a donc des circuits et du code réutilisable). Les capteurs et l'afficheur Vetus sont interfacés par un pic18f26k80,
-ainsi que l'alimentation avec batterie de sauvegarde. L'archivage et la connection internet se fait via une carte [Olimex A20-lime2](https://www.olimex.com/Products/OLinuXino/A20/A20-OLinuXino-LIME2/open-source-hardware) (utilisée pour mon [traceur de cartes](https://github.com/mbouyer/marine_chartplotter)), qui dispose également d'un petit afficheur LCD pour affichage local. Pour des raisons de cout et de simplicité des cables ethernet RJ45 seront utilisés pour le bus CAN et l'alimentation.
+ainsi que l'alimentation avec batterie de sauvegarde. L'archivage et la connection internet se fait via une carte [Olimex A20-lime2](https://www.olimex.com/Products/OLinuXino/A20/A20-OLinuXino-LIME2/open-source-hardware) (utilisée pour mon [traceur de cartes](https://github.com/mbouyer/marine_chartplotter)), qui dispose également d'un petit afficheur LCD pour affichage local. Pour des raisons de cout et de simplicité des cables ethernet RJ45 seront utilisés pour le bus CAN et l'alimentation (voir aussi [CAN sur RJ45](https://github.com/mbouyer/weatherstation/wiki/CAN-sur-RJ45)).
 
 ### Module capteur
 ce module collecte les données des capteurs extérieurs et les transmets sur le bus CAN.
