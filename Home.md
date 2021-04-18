@@ -6,13 +6,13 @@ Le point de départ de ce projet est un estétique afficheur girouette/anémomè
 Le matériel ayant plus de 30 ans, les pièces de l'aérien ne sont plus disponibles. L'idée est donc de refaire une électronique pour interfacer cet afficheur (analogique) avec un aérien récent. Nous en profiterons pour ajouter des capteurs de pluie/température/humidité/pression, enregistrer les données et les rendre disponible sur internet.
 
 Les capteurs utilisés sont:
-* girouette/anémomètre: capteur V2 Nasa Marine avec sortie NMEA0183 [https://www.nasamarine.com/product/tactical-wind-mast-sensor/](https://www.nasamarine.com/product/tactical-wind-mast-sensor/).
+* girouette/anémomètre: capteur [V2 Nasa Marine avec sortie NMEA0183](https://www.nasamarine.com/product/tactical-wind-mast-sensor/).
 * capteur de pluie: [pluviomètre à godet](https://www.lextronic.fr/pluviometre-a-godet-27641.html)
 * capteur extérieur température/humidité: [sonde sht20](https://www.lextronic.fr/sonde-de-temperature-et-humidite-sht20-sen0257-40695.html), associé à un [abri à coupelles](https://www.universmeteo.com/thermometre/sondes-thermo-hygro/fiche/abri)
 * capteur intérieur tempérarture/humidité/pression: [module BME280](https://www.lextronic.fr/module-capteur-meteo-bme280-51687.html)
 
 L'électronique est constituée de plusieurs modules connectés par un bus CAN (déjà utilisé pour mon [pilote automatique](https://github.com/mbouyer/canbus_autopilot), il y a donc des circuits et du code réutilisable). Les capteurs et l'afficheur Vetus sont interfacés par un pic18f26k80,
-ainsi que l'alimentation avec batterie de sauvegarde. L'archivage et la connection internet se fait via une carte [Olimex A20-lime2](https://www.olimex.com/Products/OLinuXino/A20/A20-OLinuXino-LIME2/open-source-hardware) (utilisé pour mon [traceur de cartes](https://github.com/mbouyer/marine_chartplotter)), qui dispose également d'un petit afficheur LCD pour affichage local. Pour des raisons de cout et de simplicité des cables ethernet RJ45 seront utilisés pour le bus CAN et l'alimentation.
+ainsi que l'alimentation avec batterie de sauvegarde. L'archivage et la connection internet se fait via une carte [Olimex A20-lime2](https://www.olimex.com/Products/OLinuXino/A20/A20-OLinuXino-LIME2/open-source-hardware) (utilisée pour mon [traceur de cartes](https://github.com/mbouyer/marine_chartplotter)), qui dispose également d'un petit afficheur LCD pour affichage local. Pour des raisons de cout et de simplicité des cables ethernet RJ45 seront utilisés pour le bus CAN et l'alimentation.
 
 ### Module capteur
 ce module collecte les données des capteurs extérieurs et les transmets sur le bus CAN.
@@ -37,4 +37,3 @@ ce module est une carte fille pour la carte A20-lime2. Elle convertit le 12V du 
 * à une horloge RTC MCP7940N via I2C, pour conserver la date et l'heure en cas de coupure (la lime2 n'a pas de RTC sauvegardée par pile)
 * au thermomètre/baromètre/hygromètre BME280, via I2C
 * au bus CAN (via le contrôleur CAN du A20)
-* au bus CAN
